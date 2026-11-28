@@ -16,7 +16,7 @@ import {
   Menu,
   X as XIcon
 } from 'lucide-react';
-import Lottie from 'lottie-react';
+import { useLottie } from 'lottie-react';
 import xstreamAnimation from './assets/xstream.json';
 
 const faqs = [
@@ -37,6 +37,19 @@ const faqs = [
     answer: 'Occasionally X/Twitter may rate-limit requests or the video might be region locked. Trying again in a few minutes usually resolves it.'
   }
 ];
+
+function LogoRefresh() {
+  const { View } = useLottie({ animationData: xstreamAnimation, loop: false }, { width: 240, height: 240 });
+
+  return (
+    <div role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-md">
+      <div className="flex flex-col items-center gap-4">
+        {View}
+        <p className="text-slate-600 text-sm font-medium">Refreshing XStream…</p>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   const [url, setUrl] = useState('');
@@ -140,14 +153,7 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col pb-safe">
-      {showLogoAnimation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/90 backdrop-blur-md">
-          <div className="flex flex-col items-center gap-4">
-            <Lottie animationData={xstreamAnimation} loop={false} style={{ width: 240, height: 240 }} />
-            <p className="text-slate-600 text-sm font-medium">Refreshing your XStream experience...</p>
-          </div>
-        </div>
-      )}
+      {showLogoAnimation && <LogoRefresh />}
 
       {/* Header */}
       <header className="py-4 sm:py-6 px-4 sm:px-6 md:px-12 flex justify-between items-center max-w-7xl mx-auto w-full relative pt-safe">
