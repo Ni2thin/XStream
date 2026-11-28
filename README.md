@@ -29,6 +29,17 @@ View your app in AI Studio: https://ai.studio/apps/drive/1_tftd9ekPDgwNfycI_w_kS
 4. Run the Vite dev server  
    `npm run dev`
 
+## Chrome extension
+
+1. Clone or download this repository.
+2. In desktop Chrome, open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select the repository's `extension` folder.
+4. Open a public X post and click **Open in XStream** from Chrome's Extensions menu or pinned toolbar. The link appears in XStream. Select **Find video** to continue.
+
+The extension reads the current tab only when clicked. It passes the public post URL to XStream in a URL fragment and uses the site's existing download flow. Use it for media you own or have permission to save.
+
+To build a prefilled link without the extension, append `#post=` followed by the URL-encoded public X post URL to the XStream homepage.
+
 ## Regression tests
 
 From the repository root, install the test dependencies and run both suites:

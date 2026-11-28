@@ -31,6 +31,29 @@ test.beforeEach(async ({ context }) => {
   await context.route('**/api/video', route => route.fulfill({ json: metadata }));
 });
 
+test('prefills a public post and waits for the user to find the video', async ({ page }) => {
+  let extractions = 0;
+  await page.route('**/api/video', route => {
+    expect(route.request().postDataJSON()).toEqual({ url: post, include_mp3: true });
+    extractions += 1;
+    return route.fulfill({ json: metadata });
+  });
+
+  const hash = new URLSearchParams({ post: 'https://mobile.twitter.com/example/status/42/video/1?s=20' });
+  await page.goto('/#' + hash.toString());
+  await expect(page.getByRole('textbox', { name: 'X post link' })).toHaveValue(post);
+  expect(extractions).toBe(0);
+  await page.getByRole('button', { name: 'Find video' }).click();
+  await expect(page.getByRole('heading', { name: 'Videos in this post' })).toBeVisible();
+  expect(extractions).toBe(1);
+});
+
+test('ignores a prefilled link outside X', async ({ page }) => {
+  const hash = new URLSearchParams({ post: 'https://x.com.example.com/example/status/42' });
+  await page.goto('/#' + hash.toString());
+  await expect(page.getByRole('textbox', { name: 'X post link' })).toHaveValue('');
+});
+
 test('clicking the logo draws the lightning bolt before reloading', async ({ page }) => {
   await page.goto('/');
   const input = page.getByRole('textbox', { name: 'X post link' });

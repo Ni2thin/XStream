@@ -3,6 +3,7 @@ import { fetchTweetMetadata, waitForBackend } from './services/api';
 import type { VideoMetadata } from './types';
 import { Button } from './components/Button';
 import { DownloadCard } from './components/DownloadCard';
+import { normalizePostUrl } from './extension/post-link.js';
 import { 
   ArrowLeft,
   Link as LinkIcon, 
@@ -52,7 +53,10 @@ function LogoRefresh() {
 }
 
 function App() {
-  const [url, setUrl] = useState('');
+  const [url, setUrl] = useState(() => {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    return normalizePostUrl(params.get('post')) ?? '';
+  });
   const [status, setStatus] = useState<'idle' | 'connecting' | 'loading' | 'success' | 'error'>('idle');
   const [videoData, setVideoData] = useState<VideoMetadata | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
