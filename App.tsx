@@ -424,6 +424,7 @@ function App() {
       <footer className="py-6 sm:py-8 text-center text-slate-400 text-xs sm:text-sm border-t border-slate-200 bg-white pb-safe">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <p>&copy; {new Date().getFullYear()} XStream Downloader. Not affiliated with X Corp.</p>
+          <a href="/privacy.html" className="mt-2 inline-flex items-center text-slate-600 underline underline-offset-2">Privacy policy</a>
         </div>
       </footer>
     </div>
