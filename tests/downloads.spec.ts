@@ -31,6 +31,26 @@ test.beforeEach(async ({ context }) => {
   await context.route('**/api/video', route => route.fulfill({ json: metadata }));
 });
 
+test('clicking the logo draws the lightning bolt before reloading', async ({ page }) => {
+  await page.goto('/');
+  const input = page.getByRole('textbox', { name: 'X post link' });
+  await input.fill(post);
+
+  await Promise.all([
+    page.waitForEvent('framenavigated', frame => frame === page.mainFrame()),
+    (async () => {
+      await page.getByRole('button', { name: 'XStream', exact: true }).click();
+      const overlay = page.getByRole('status').filter({ hasText: 'Refreshing XStream' });
+      await expect(overlay).toBeVisible();
+      await expect.poll(() => overlay.locator('svg path').evaluateAll(paths =>
+        paths.some(path => (path as SVGPathElement).getTotalLength() > 10),
+      )).toBe(true);
+    })(),
+  ]);
+
+  await expect(input).toHaveValue('');
+});
+
 test('opens the wake-up early and shares it with the first extraction', async ({ page }) => {
   let checks = 0;
   let extractions = 0;
