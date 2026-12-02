@@ -31,12 +31,12 @@ View your app in AI Studio: https://ai.studio/apps/drive/1_tftd9ekPDgwNfycI_w_kS
 
 ## Chrome extension
 
-1. Clone or download this repository.
+1. Clone or download this repository and run `npm ci` and `npm run build:extension`.
 2. In desktop Chrome, open `chrome://extensions` and enable **Developer mode**.
-3. Click **Load unpacked** and select the repository's `extension` folder.
-4. Open a public X post and click **Open in XStream** from Chrome's Extensions menu or pinned toolbar. The link appears in XStream. Select **Find video** to continue.
+3. Click **Load unpacked** and select the generated `dist-extension` folder.
+4. Open a public X post and click **Open in XStream** from Chrome's Extensions menu or pinned toolbar. Select **Find video** in the side panel to preview, rename, or download an available clip.
 
-The extension reads the current tab only when clicked. It passes the public post URL to XStream in a URL fragment and uses the site's existing download flow. Use it for media you own or have permission to save.
+The extension reads the current tab URL when you click its toolbar action. It strips tracking parameters, prefills the public post link, and sends it to the XStream API when you select **Find video**. Use **Open full site** to continue in a separate tab with the link prefilled. Use the extension for media you own or have permission to save.
 
 To build a prefilled link without the extension, append `#post=` followed by the URL-encoded public X post URL to the XStream homepage.
 
