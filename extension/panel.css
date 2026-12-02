@@ -4,6 +4,22 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 font-sans text-slate-900;
+    @apply min-h-screen bg-slate-50 font-sans text-slate-900;
+    background-image:
+      radial-gradient(ellipse at 0% 5%, #a6d5fa 0%, transparent 58%),
+      radial-gradient(ellipse at 100% 35%, #d4c7fb 0%, transparent 54%),
+      radial-gradient(ellipse at 8% 88%, #a5e4e1 0%, transparent 51%),
+      linear-gradient(172deg, #edf4fc, #f1f2fb 55%, #e9f7f5);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .panel-glass,
+  .panel-results > section {
+    background: rgb(255 255 255 / 65%);
+    border-color: rgb(255 255 255 / 84%);
+    box-shadow: 0 12px 32px rgb(45 64 112 / 13%), inset 0 1px 0 rgb(255 255 255 / 80%);
+    backdrop-filter: blur(18px) saturate(140%);
   }
 }

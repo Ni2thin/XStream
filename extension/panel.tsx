@@ -91,7 +91,7 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
   const clip = result?.clips[clipIndex];
   return (
     <>
-      <form onSubmit={findVideo} className="space-y-3 rounded-2xl border border-slate-200 bg-white p-3">
+      <form onSubmit={findVideo} className="panel-glass space-y-3 rounded-2xl border p-3">
         <label htmlFor="post" className="block text-sm font-semibold">X post link</label>
         <input
           id="post"
@@ -103,7 +103,7 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
           value={input}
           onChange={event => setInput(event.target.value)}
           disabled={phase !== 'idle'}
-          className="min-h-11 w-full rounded-lg border border-slate-300 px-3 text-sm focus-visible:outline-slate-900"
+          className="min-h-11 w-full rounded-lg border border-slate-400/80 bg-white/75 px-3 text-sm placeholder:text-slate-500 focus-visible:outline-slate-900"
         />
         <Button type="submit" fullWidth isLoading={phase !== 'idle'}>Find video</Button>
         {phase !== 'idle' && (
@@ -115,12 +115,12 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
       </form>
 
       {result && clip && (
-        <div className="space-y-3">
+        <div className="panel-results space-y-3">
           {result.clips.length > 1 && (
             <div className="flex items-center gap-2">
               <label htmlFor="clip" className="text-sm font-semibold">Clip</label>
               <select id="clip" value={clipIndex} onChange={event => setClipIndex(Number(event.target.value))}
-                className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm">
+                className="min-h-10 min-w-0 flex-1 rounded-lg border border-slate-400/80 bg-white/75 px-3 text-sm focus-visible:outline-slate-900">
                 {result.clips.map((item, index) => <option key={item.id} value={index}>Clip {index + 1} of {result.clips.length}</option>)}
               </select>
             </div>
