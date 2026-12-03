@@ -45,7 +45,7 @@ function Panel() {
 
   return (
     <main className="mx-auto max-w-xl space-y-4 p-4">
-      <header className="panel-glass flex items-center gap-2 rounded-2xl border px-3 py-2.5">
+      <header className="glass-card flex items-center gap-2 px-3 py-2.5">
         <img src="icons/xstream-32.png" alt="" width={28} height={28} />
         <h1 className="text-lg font-bold">XStream</h1>
       </header>
@@ -91,7 +91,7 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
   const clip = result?.clips[clipIndex];
   return (
     <>
-      <form onSubmit={findVideo} className="panel-glass space-y-3 rounded-2xl border p-3">
+      <form onSubmit={findVideo} className="glass-card space-y-3 p-3">
         <label htmlFor="post" className="block text-sm font-semibold">X post link</label>
         <input
           id="post"
@@ -117,7 +117,7 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
       {result && clip && (
         <div className="panel-results space-y-3">
           {result.clips.length > 1 && (
-            <div className="panel-glass flex items-center gap-3 rounded-xl border p-2">
+            <div className="glass-card flex items-center gap-3 p-2">
               <label htmlFor="clip" className="pl-1 text-sm font-semibold">Clip</label>
               <select id="clip" value={clipIndex} onChange={event => setClipIndex(Number(event.target.value))}
                 className="panel-field min-h-10 min-w-0 flex-1 rounded-lg border px-3 text-sm focus-visible:outline-slate-900">

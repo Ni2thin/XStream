@@ -16,15 +16,41 @@
 }
 
 @layer components {
-  .panel-glass,
-  .panel-results > section {
-    background: linear-gradient(145deg, rgb(255 255 255 / 79%), rgb(255 255 255 / 36%));
-    border-color: rgb(255 255 255 / 76%);
+  :is(.glass-card, .panel-results > section) {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.15);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
     box-shadow:
-      0 12px 30px rgb(35 52 102 / 15%),
-      inset 0 1px 0 rgb(255 255 255 / 91%),
-      inset 0 -1px 0 rgb(255 255 255 / 30%);
-    backdrop-filter: blur(24px) saturate(150%);
+      0 8px 32px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 20px 10px rgba(255, 255, 255, 1);
+  }
+
+  :is(.glass-card, .panel-results > section)::before,
+  :is(.glass-card, .panel-results > section)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  :is(.glass-card, .panel-results > section)::before {
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  }
+
+  :is(.glass-card, .panel-results > section)::after {
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), transparent, rgba(255, 255, 255, 0.3));
   }
 
   .panel-field {
