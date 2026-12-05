@@ -45,7 +45,7 @@ function Panel() {
 
   return (
     <main className="mx-auto max-w-xl space-y-4 p-4">
-      <header className="glass-card flex items-center gap-2 px-3 py-2.5">
+      <header className="glass-card panel-brand flex w-fit max-w-full items-center gap-2 py-2 pl-2 pr-4">
         <img src="icons/xstream-32.png" alt="" width={28} height={28} />
         <h1 className="text-lg font-bold">XStream</h1>
       </header>
@@ -103,9 +103,9 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
           value={input}
           onChange={event => setInput(event.target.value)}
           disabled={phase !== 'idle'}
-          className="panel-field min-h-11 w-full rounded-lg border px-3 text-sm placeholder:text-slate-600 focus-visible:outline-slate-900"
+          className="panel-field min-h-11 w-full rounded-full border px-4 text-sm placeholder:text-slate-600 focus-visible:outline-slate-900"
         />
-        <Button type="submit" fullWidth isLoading={phase !== 'idle'}>Find video</Button>
+        <Button type="submit" fullWidth isLoading={phase !== 'idle'} className="panel-action">Find video</Button>
         {phase !== 'idle' && (
           <p role="status" className="text-sm text-slate-600">
             {phase === 'connecting' ? 'Connecting to the downloader…' : 'Finding video…'}
@@ -117,10 +117,10 @@ function Downloader({ initialPost }: { initialPost: string | null }) {
       {result && clip && (
         <div className="panel-results space-y-3">
           {result.clips.length > 1 && (
-            <div className="glass-card flex items-center gap-3 p-2">
+            <div className="glass-card panel-clip flex items-center gap-3 p-2">
               <label htmlFor="clip" className="pl-1 text-sm font-semibold">Clip</label>
               <select id="clip" value={clipIndex} onChange={event => setClipIndex(Number(event.target.value))}
-                className="panel-field min-h-10 min-w-0 flex-1 rounded-lg border px-3 text-sm focus-visible:outline-slate-900">
+                className="panel-field min-h-10 min-w-0 flex-1 rounded-full border px-3 text-sm focus-visible:outline-slate-900">
                 {result.clips.map((item, index) => <option key={item.id} value={index}>Clip {index + 1} of {result.clips.length}</option>)}
               </select>
             </div>
