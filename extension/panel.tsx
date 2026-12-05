@@ -45,7 +45,7 @@ function Panel() {
 
   return (
     <main className="mx-auto max-w-xl space-y-4 p-4">
-      <header className="glass-card panel-brand flex w-fit max-w-full items-center gap-2 py-2 pl-2 pr-4">
+      <header className="flex items-center gap-2 py-2">
         <img src="icons/xstream-32.png" alt="" width={28} height={28} />
         <h1 className="text-lg font-bold">XStream</h1>
       </header>

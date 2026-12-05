@@ -59,14 +59,6 @@
       inset 0 -3px 6px -5px rgb(47 74 137 / 48%);
   }
 
-  .glass-card.panel-brand {
-    --glass-radius: 999px;
-    position: sticky;
-    top: 12px;
-    z-index: 2;
-    background: rgb(255 255 255 / 54%);
-  }
-
   .glass-card.panel-clip {
     --glass-radius: 22px;
   }
@@ -107,8 +99,7 @@
   }
 
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    :is(.glass-card, .panel-results > section),
-    .glass-card.panel-brand {
+    :is(.glass-card, .panel-results > section) {
       background: #f8fafc;
       border-color: #94a3b8;
       -webkit-backdrop-filter: none;
