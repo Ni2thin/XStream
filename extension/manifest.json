@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Open in XStream",
+  "name": "XStream",
   "version": "1.1.0",
   "minimum_chrome_version": "116",
   "description": "Preview and save media from public X posts directly in the XStream side panel.",
@@ -14,7 +14,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Open in XStream",
+    "default_title": "XStream",
     "default_icon": {
       "16": "icons/xstream-16.png",
       "32": "icons/xstream-32.png"

@@ -1,6 +1,6 @@
-# Open in XStream privacy policy
+# XStream extension privacy policy
 
-This policy covers version 1.1.0 of the Open in XStream Chrome extension. The [XStream website has its own privacy policy](https://xstream-v1.vercel.app/privacy.html).
+This policy covers version 1.1.0 of the XStream Chrome extension. The [XStream website has its own privacy policy](https://xstream-v1.vercel.app/privacy.html).
 
 ## Post links
 
