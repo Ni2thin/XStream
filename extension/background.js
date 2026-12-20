@@ -4,7 +4,7 @@ const posts = new Map();
 
 chrome.action.onClicked.addListener(tab => {
   const { windowId } = tab;
-  const post = normalizePostUrl(tab.url) ?? normalizePostUrl(tab.pendingUrl);
+  const post = normalizePostUrl(tab.pendingUrl ?? tab.url);
   posts.set(windowId, post);
 
   // Open synchronously from the toolbar click so Chrome sees the user gesture.

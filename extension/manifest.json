@@ -1,11 +1,21 @@
 {
   "manifest_version": 3,
   "name": "XStream",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minimum_chrome_version": "116",
   "description": "Preview and save media from public X posts directly in the XStream side panel.",
-  "permissions": ["activeTab", "sidePanel"],
-  "host_permissions": ["https://xstream-backend-60ba.onrender.com/*"],
+  "permissions": ["sidePanel"],
+  "host_permissions": [
+    "https://xstream-backend-60ba.onrender.com/*",
+    "*://x.com/*",
+    "*://www.x.com/*",
+    "*://m.x.com/*",
+    "*://mobile.x.com/*",
+    "*://twitter.com/*",
+    "*://www.twitter.com/*",
+    "*://m.twitter.com/*",
+    "*://mobile.twitter.com/*"
+  ],
   "side_panel": {
     "default_path": "index.html"
   },

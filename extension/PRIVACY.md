@@ -1,10 +1,10 @@
 # XStream extension privacy policy
 
-This policy covers version 1.1.0 of the XStream Chrome extension. The [XStream website has its own privacy policy](https://xstream-v1.vercel.app/privacy.html).
+This policy covers the XStream Chrome extension. The [XStream website has its own privacy policy](https://xstream-v1.vercel.app/privacy.html).
 
 ## Post links
 
-When you click the extension’s toolbar action, Chrome gives it temporary access to the current tab’s URL. For a supported public X or Twitter post, the extension removes tracking parameters and fills in the post link in the side panel. The link may contain a public account handle and post ID. The extension keeps the selected link and results in memory and does not create a separate browsing history.
+When you click the extension’s toolbar action, XStream reads the current tab’s URL on supported X and Twitter domains. Its site permission lets it use the destination URL during navigation, before the post finishes loading. For a supported public post, the extension removes tracking parameters and fills in the link in the side panel. The link may contain a public account handle and post ID. The extension keeps the selected link and results in memory and does not create a separate browsing history.
 
 Opening the panel makes a health check to the XStream API to start the downloader. The health check does not include a post link. Selecting **Find video** sends the public post link to the API. Preview and download requests also include the information needed to deliver the selected media, such as the source URL, clip, quality, or chosen MP4 filename. The extension applies your chosen MP3 filename in Chrome. Chrome can retain a record of files you download.
 

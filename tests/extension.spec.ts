@@ -77,11 +77,15 @@ test('the Chrome side panel prefills, previews, renames and saves the selected c
     ],
   });
   const downloadsPath = await mkdtemp(path.join(tmpdir(), 'xstream-downloads-'));
+  let finishNavigation: () => void;
+  const navigationHeld = new Promise<void>(resolve => { finishNavigation = resolve; });
 
   try {
-    await context.route('https://x.com/**', route => route.fulfill({ contentType: 'text/html', body: '<title>X post</title>' }));
+    await context.route(sourceUrl, async route => {
+      await navigationHeld;
+      await route.fulfill({ contentType: 'text/html', body: '<title>X post</title>' });
+    });
     const source = context.pages()[0];
-    await source.goto(sourceUrl);
     await source.bringToFront();
     const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker');
     const extensionId = await worker.evaluate(() => new URL(self.location.href).hostname);
@@ -90,6 +94,12 @@ test('the Chrome side panel prefills, previews, renames and saves the selected c
     const sourceTab = (await cdp.send('Target.getTargets', { filter: [{ type: 'tab' }] })).targetInfos
       .find(target => target.url === source.url());
     expect(sourceTab).toBeDefined();
+
+    // Hold the response so the toolbar is clicked before Chrome commits the X URL.
+    const requestStarted = source.waitForRequest(sourceUrl);
+    const navigation = source.goto(sourceUrl).catch(error => error);
+    await requestStarted;
+    expect(source.url()).toBe('about:blank');
     await cdp.send('Extensions.triggerAction', { id: extensionId, targetId: sourceTab.targetId });
 
     const panelUrl = 'chrome-extension://' + extensionId + '/index.html';
@@ -166,6 +176,10 @@ test('the Chrome side panel prefills, previews, renames and saves the selected c
     });
 
     await expect.poll(() => panel.evaluate('document.querySelector("#post")?.value')).toBe(post);
+    expect(source.url()).toBe('about:blank');
+    finishNavigation();
+    expect(await navigation).not.toBeInstanceOf(Error);
+    expect(source.url()).toBe(sourceUrl);
     expect(context.pages()).toEqual([source]);
     expect(extractions).toEqual([]);
     await panel.evaluate('document.querySelector("button[type=submit]").click()');
@@ -222,6 +236,7 @@ test('the Chrome side panel prefills, previews, renames and saves the selected c
     expect(context.pages()).toEqual([source]);
     expect(source.url()).toBe(sourceUrl);
   } finally {
+    finishNavigation();
     await context.close();
     await rm(downloadsPath, { recursive: true, force: true });
   }
